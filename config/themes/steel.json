@@ -1,0 +1,30 @@
+{
+  "id": "steel",
+  "name": "冷钢 Steel",
+  "description": "冷青强调 + 钢灰底色。适合高端制造、半导体、精密工业——精密、克制、冷静。",
+  "default_for": ["manufacturing"],
+
+  "colors": {
+    "accent": "#7fb3c8",
+    "accent_soft": "#b8d0dc",
+    "paper": "#e8ecf0",
+    "paper_2": "#d0d8e0",
+    "ink": "#141a1f",
+    "muted": "#5a6570",
+    "overlay_rgb": "18,24,30",
+    "text_on_image": "#eef4f8",
+    "text_on_image_soft": "rgba(238,244,248,.78)",
+    "text_on_image_faint": "rgba(238,244,248,.65)"
+  },
+
+  "overlay_default": {
+    "top": 0.24,
+    "mid": 0.10,
+    "lower": 0.14,
+    "bottom": 0.40
+  },
+
+  "style_anchor": "冷青色调，金属质感，精密刻度感，低饱和冷调，工业蓝灰，冷静克制",
+
+  "ai_prompt_suffix": "cool steel-blue tone, metallic texture, low saturation, cold industrial palette, precise and restrained"
+}

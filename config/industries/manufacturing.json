@@ -1,0 +1,69 @@
+{
+  "id": "manufacturing",
+  "name": "高端制造",
+  "description": "半导体 / 装备 / 汽车 / 精密制造。",
+  "default_theme": "steel",
+
+  "industry_tags": [
+    { "en": "MANUFACTURING", "zh": "制造", "when": "产线、工艺、交付" },
+    { "en": "PRECISION", "zh": "精密", "when": "精度、公差、良率" },
+    { "en": "QUALITY", "zh": "品质", "when": "质检、认证、可靠性" },
+    { "en": "PRODUCTION", "zh": "产线", "when": "节拍、产能、爬坡" },
+    { "en": "SUPPLY CHAIN", "zh": "供应链", "when": "交付、库存、协同" }
+  ],
+
+  "scene_words": [
+    "产线", "良率", "公差", "节拍", "工艺", "质检", "认证",
+    "爬坡", "交付", "精度", "首件", "停线", "复现", "工装"
+  ],
+
+  "abstract_elements": [
+    "钢材", "精密刻度", "冷光", "齿轮轮廓", "结构线", "金属纹理", "蓝图网格"
+  ],
+
+  "bg_keywords": [
+    "precision metal parts macro dark",
+    "industrial gears steel dark",
+    "factory interior night lights",
+    "blueprint technical drawing dark",
+    "semiconductor wafer dark macro",
+    "steel texture minimal cold"
+  ],
+
+  "season_mapping": [
+    { "season": "春节 / 立春", "theme": "新起点 / 开工 / 爬坡", "link": "节后复产、产能爬坡" },
+    { "season": "清明", "theme": "传承 / 匠心 / 根系", "link": "老师傅的手艺、工艺传承" },
+    { "season": "夏至 / 入伏", "theme": "高温 / 耐力 / 稳定", "link": "车间高温、设备稳定运行" },
+    { "season": "立秋", "theme": "收敛 / 打磨 / 良率", "link": "从量产转入良率打磨" },
+    { "season": "中秋", "theme": "团圆 / 交付 / 协同", "link": "交付节点、供应链协同" },
+    { "season": "冬至 / 年终", "theme": "沉淀 / 复盘 / 认证", "link": "年度质量复盘、体系认证" }
+  ],
+
+  "forbidden": [
+    "生硬植入设备型号与参数",
+    "你也要 / 你应该 / 必须（说教句式）",
+    "努力就会成功（假大空）",
+    "em-dash（—）"
+  ],
+
+  "sample_copies": [
+    {
+      "accent": "良率",
+      "headline": "良率从 92 爬到 99，靠的不是哪台设备",
+      "body": "是耐心。一个参数一个参数试出来的。",
+      "tag": "PRECISION · 精密"
+    },
+    {
+      "accent": "首件",
+      "headline": "首件没确认，后面全白做",
+      "body": "第一件过不了，后面一千件都白做。",
+      "tag": "QUALITY · 品质"
+    },
+    {
+      "accent": "节拍",
+      "headline": "产线的节拍，不等人",
+      "body": "节拍一旦定下，每个工位都在倒计时。",
+      "tag": "PRODUCTION · 产线"
+    }
+  ]
+}

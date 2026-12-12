@@ -1,0 +1,127 @@
+{
+  "_meta": {
+    "description": "四套结构模板的元数据。每套模板绑定自己的固定配色（写在模板 CSS 变量里），本文件只描述结构差异与图片处理策略。",
+    "design_note": [
+      "结构模板与配色是绑定的：Claude 纸面配陶土橙、Notion 页面块配低饱和绿、HBR 刊头配哈佛红、Dune 压图配暖砂。",
+      "配色不是可随意交叉的装饰——纸面感、页面块、刊头线规各自依赖特定明度关系，换色会破坏结构成立的前提。",
+      "config/themes/ 已废弃（保留文件供历史参考），渲染不再读取。"
+    ],
+    "image_strategy_note": [
+      "text_bands 是该模板文字实际压在图片上的纵向区间（相对高度 0-1），由 Chrome getBoundingClientRect 实测量得。",
+      "scrim 强度按 text_bands 的 p80 亮度计算——区域平均会低估文字真正压到的最亮处。",
+      "needs_overlay=false 的模板（claude）文字不压图，任何亮度的图片都能用，选图不受亮度约束。"
+    ]
+  },
+
+  "default": "dune",
+
+  "templates": {
+    "dune": {
+      "name": "暖砂 Dune · 景深压图",
+      "file": "assets/templates/dune.html",
+      "description": "满版图 + 三层景深虚化 + 遮罩 + 文字块 scrim，文字直接压在画面上。观感最好，图片像被「印」在文字后面。",
+      "best_for": "图片干净暗调（std 低）时首选。系列主力风格。",
+      "avoid_when": "图片过亮或纹理杂乱——此时改用 claude（画框式，不吃图片质量）。",
+      "accent": "#d4a04a",
+      "style_anchor": "暖金色调，胶片质感，柔和颗粒，低饱和暖调，傍晚侧逆光",
+      "ai_prompt_suffix": "warm golden tone, film grain, low saturation, dusk side-lighting, muted warm palette",
+      "image_strategy": {
+        "needs_overlay": true,
+        "needs_scrim": true,
+        "needs_depth_of_field": true,
+        "tier_scaling": true,
+        "text_bands": {
+          "top":      [0.067, 0.111],
+          "kicker":   [0.257, 0.283],
+          "headline": [0.309, 0.543],
+          "subtitle": [0.569, 0.652],
+          "body":     [0.693, 0.733],
+          "foot":     [0.880, 0.933]
+        },
+        "scrim_range": [0.06, 0.22, 0.72, 0.88],
+        "overlay_default": { "top": 0.22, "mid": 0.08, "lower": 0.12, "bottom": 0.38 }
+      }
+    },
+
+    "claude": {
+      "name": "陶土 Claude · 画框纸面",
+      "file": "assets/templates/claude.html",
+      "description": "图片被「裱」进圆角画框，文字全部落在下方暖纸面。文字不压图 → 不需要遮罩与虚化。",
+      "best_for": "图片偏亮 / 纹理杂乱 / 高饱和时的兜底方案。选图成本最低。",
+      "avoid_when": "想要沉浸式满版画面的场景——画框式图片只占约 52% 面积。",
+      "accent": "#C6613F",
+      "style_anchor": "暖纸底色，陶土橙强调，衬线标题，圆角画框，安静的阅读感",
+      "ai_prompt_suffix": "warm paper tone, terracotta accent, soft natural light, calm editorial mood",
+      "image_strategy": {
+        "needs_overlay": false,
+        "needs_scrim": false,
+        "needs_depth_of_field": false,
+        "tier_scaling": false,
+        "text_bands": {},
+        "scrim_range": [0, 0, 0, 0],
+        "overlay_default": { "top": 0, "mid": 0, "lower": 0, "bottom": 0 }
+      }
+    },
+
+    "notion": {
+      "name": "墨绿 Notion · 浮层页面块",
+      "file": "assets/templates/notion.html",
+      "description": "图片满版出血作背景，文字全部收进底部一张白色页面块；仅品牌行与日期浮在图片上。",
+      "best_for": "工具感 / 清单感内容，或图片主体在下半部但不想被文字压住的场景。",
+      "avoid_when": "图片主体正好在底部 40%——会被白色卡片盖掉。",
+      "accent": "#0F7B6C",
+      "style_anchor": "极简页面块，1px 细线，属性行标签，低饱和绿强调，无衬线",
+      "ai_prompt_suffix": "minimal, clean, muted sage green accent, soft even light, uncluttered composition",
+      "image_strategy": {
+        "needs_overlay": true,
+        "needs_scrim": false,
+        "needs_depth_of_field": false,
+        "tier_scaling": false,
+        "text_bands": {
+          "top": [0.044, 0.083]
+        },
+        "scrim_range": [0, 0, 0, 0],
+        "overlay_default": { "top": 0.34, "mid": 0, "lower": 0, "bottom": 0 }
+      }
+    },
+
+    "hbr": {
+      "name": "哈佛红 HBR · 刊头线规",
+      "file": "assets/templates/hbr.html",
+      "description": "满版图 + 顶部粗细线规刊头 + 重衬线标题压图 + 底部双线收尾。强调词用红底白字块而非红字。",
+      "best_for": "深度长文 / 观点型内容，需要刊物权威感的场景。",
+      "avoid_when": "图片上半部杂乱——刊头线规与品牌行需要干净的顶部。",
+      "accent": "#A6192E",
+      "style_anchor": "商业刊物刊头，粗细线规，重衬线标题，红底白字强调块，引文式竖线正文",
+      "ai_prompt_suffix": "editorial photography, restrained contrast, muted palette, authoritative and serious mood",
+      "image_strategy": {
+        "needs_overlay": true,
+        "needs_scrim": true,
+        "needs_depth_of_field": false,
+        "tier_scaling": true,
+        "text_bands": {
+          "masthead": [0.048, 0.120],
+          "main":     [0.525, 0.860],
+          "foot":     [0.910, 0.957]
+        },
+        "scrim_range": [0.42, 0.54, 0.90, 0.99],
+        "overlay_default": { "top": 0.30, "mid": 0.10, "lower": 0.30, "bottom": 0.52 }
+      }
+    }
+  },
+
+  "_schema": {
+    "default": "未指定模板时使用的结构模板",
+    "templates.<id>.file": "模板 HTML 路径（相对 skill 根目录）",
+    "templates.<id>.accent": "该模板的强调色（仅供文档与预览标注用，实际颜色写在模板 CSS 变量里）",
+    "templates.<id>.best_for / avoid_when": "选型指引，供对话展示与 AI 判断用",
+    "templates.<id>.style_anchor / ai_prompt_suffix": "该模板配套的背景图风格锚点与 AI 生图后缀",
+    "image_strategy.needs_overlay": "是否需要整图遮罩。false = 文字不压图，图片亮度不受约束",
+    "image_strategy.needs_scrim": "是否需要文字块局部渐变压暗",
+    "image_strategy.needs_depth_of_field": "是否启用三层景深虚化",
+    "image_strategy.tier_scaling": "是否随 A/B/C 档位缩放虚化与 scrim 上限",
+    "image_strategy.text_bands": "文字实际压图的纵向区间（相对高度）。scrim 强度按这些条带的 p80 亮度算",
+    "image_strategy.scrim_range": "scrim 渐变的 [渐入起, 渐入止, 渐出起, 渐出止]（相对高度）",
+    "image_strategy.overlay_default": "测光未触发时的遮罩默认值（top/mid/lower/bottom）"
+  }
+}

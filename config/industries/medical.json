@@ -1,0 +1,70 @@
+{
+  "id": "medical",
+  "name": "医疗医药",
+  "description": "临床 / 研发 / 注册 / 医学部 / 商业化。",
+  "default_theme": "clinical",
+
+  "industry_tags": [
+    { "en": "CLINICAL", "zh": "临床", "when": "临床试验、入组、终点" },
+    { "en": "R&D", "zh": "研发", "when": "管线、靶点、实验室" },
+    { "en": "REGULATORY", "zh": "注册", "when": "申报、审评、合规" },
+    { "en": "MEDICAL AFFAIRS", "zh": "医学部", "when": "循证、学术、沟通" },
+    { "en": "COMMERCIAL", "zh": "商业化", "when": "上市、准入、推广" }
+  ],
+
+  "scene_words": [
+    "临床", "入组", "终点", "注册", "审评", "循证", "管线",
+    "靶点", "适应症", "合规", "上市", "准入", "随访", "方案"
+  ],
+
+  "abstract_elements": [
+    "玻璃", "洁净留白", "晨光", "器皿轮廓", "水面", "透光材质", "纯净空间"
+  ],
+
+  "bg_keywords": [
+    "laboratory glassware minimal bright",
+    "clean empty corridor soft light",
+    "morning light through window minimal",
+    "water surface calm reflection",
+    "abstract glass texture soft",
+    "minimal white architecture light"
+  ],
+
+  "season_mapping": [
+    { "season": "春节 / 立春", "theme": "新起点 / 立项 / 播种", "link": "新管线立项、年度计划" },
+    { "season": "清明", "theme": "缅怀 / 传承 / 初心", "link": "医学人文、患者故事" },
+    { "season": "夏至 / 入伏", "theme": "高温 / 耐力 / 等待", "link": "临床随访、漫长等待" },
+    { "season": "立秋", "theme": "收敛 / 读出 / 沉淀", "link": "数据读出、结果揭晓" },
+    { "season": "中秋", "theme": "团圆 / 思念 / 陪伴", "link": "患者与家属、团队陪伴" },
+    { "season": "冬至 / 年终", "theme": "沉淀 / 复盘 / 申报", "link": "年度申报、研发复盘" }
+  ],
+
+  "forbidden": [
+    "生硬植入药品名与剂量参数",
+    "暗示疗效或做医疗承诺",
+    "你也要 / 你应该 / 必须（说教句式）",
+    "努力就会成功（假大空）",
+    "em-dash（—）"
+  ],
+
+  "sample_copies": [
+    {
+      "accent": "终点",
+      "headline": "临床三期最磨人，等的是终点",
+      "body": "数据没出来之前，谁都不能说赢。",
+      "tag": "CLINICAL · 临床"
+    },
+    {
+      "accent": "入组",
+      "headline": "入组慢一天，整个方案就晚一天",
+      "body": "一例入组卡住，后面所有节点都在等。",
+      "tag": "CLINICAL · 临床"
+    },
+    {
+      "accent": "审评",
+      "headline": "申报交上去，节奏就不在自己手里",
+      "body": "资料齐了只是开始。发补一次，周期就重来。",
+      "tag": "REGULATORY · 注册"
+    }
+  ]
+}

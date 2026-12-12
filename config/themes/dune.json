@@ -1,0 +1,30 @@
+{
+  "id": "dune",
+  "name": "暖砂 Dune",
+  "description": "暖金强调 + 沙丘纸感。适合新能源、工程、户外与重资产行业——与阳光、土地、金属的联想一致。",
+  "default_for": ["new-energy", "general"],
+
+  "colors": {
+    "accent": "#d4a04a",
+    "accent_soft": "#d4c2a4",
+    "paper": "#f0e6d2",
+    "paper_2": "#ded0b7",
+    "ink": "#1f1a14",
+    "muted": "#6f6557",
+    "overlay_rgb": "31,26,20",
+    "text_on_image": "#faf3e3",
+    "text_on_image_soft": "rgba(250,243,227,.78)",
+    "text_on_image_faint": "rgba(250,243,227,.65)"
+  },
+
+  "overlay_default": {
+    "top": 0.22,
+    "mid": 0.08,
+    "lower": 0.12,
+    "bottom": 0.38
+  },
+
+  "style_anchor": "暖金色调，胶片质感，柔和颗粒，低饱和暖调，傍晚侧逆光，沙丘与金属的联想",
+
+  "ai_prompt_suffix": "warm golden tone, film grain, low saturation, dusk side-lighting, muted warm palette"
+}

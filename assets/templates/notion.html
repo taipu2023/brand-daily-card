@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-template="notion">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}} · {{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ============================================================
+   日签模板 · notion「满版出血 + 浮层页面块」
+   结构：图片满版出血作背景，所有文字收进底部一张白色页面块。
+   Notion 语汇：1px 细线、属性行、实底高亮 tag、无衬线。
+   只有品牌行与日期浮在图片上（0.044-0.083）→ 只需顶部窄遮罩，
+   不需要 scrim 与虚化。
+   配色：固定低饱和墨绿（写在下方 CSS 变量里，不接受外部主题覆盖）。
+   ============================================================ */
+:root{
+  --page:#FFFFFF;
+  --ink:#37352F; --ink-2:#4A4843; --muted:#9B9A97;
+  --line:#E9E9E7;
+  --accent:#0F7B6C; --accent-soft:#DBEDDB;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#1b1b1b;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.poster{width:1080px;height:1080px;position:relative;overflow:hidden;background:#111}
+
+/* ---- 满版出血图片 ---- */
+.bg{position:absolute;inset:0}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:{{OBJECT_POSITION}};display:block}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,{{OVERLAY_TOP}}) 0%,rgba(17,17,17,0) 24%,rgba(17,17,17,0) 100%)}
+
+/* ---- 品牌：浮在图片左上（白色，靠顶部 scrim 保证可读） ---- */
+.brand-float{position:absolute;top:48px;left:56px;display:flex;align-items:center;gap:13px;color:#fff}
+/* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角 */
+.brand-logo{display:block;flex:0 0 auto;width:auto;height:auto;max-width:200px;max-height:42px}
+.brand-monogram{width:42px;height:42px;border-radius:8px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-weight:700;font-size:19px;letter-spacing:.02em}
+.brand-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.82;margin-top:2px}
+.brand-sub:empty{display:none}
+.date-float{position:absolute;top:56px;right:56px;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.12em;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* ---- 浮层页面块 ---- */
+.card{position:absolute;left:44px;right:44px;bottom:44px;background:var(--page);border:1px solid var(--line);border-radius:14px;padding:34px 38px 30px}
+
+/* 属性行 */
+.props{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prop{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.prop .chip{background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:5px;font-weight:500;letter-spacing:.08em}
+.prop .dot{width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:.5}
+
+.headline{font-weight:700;font-size:66px;line-height:1.2;letter-spacing:0;color:var(--ink);margin:18px 0 0}
+.headline .accent{background:var(--accent);color:#fff;padding:0 12px;border-radius:7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.subtitle{font-size:20px;line-height:1.45;color:var(--muted);margin:12px 0 0}
+
+.divider{height:1px;background:var(--line);margin:20px 0 18px}
+
+.body{font-size:21px;line-height:1.7;color:var(--ink-2);margin:0}
+
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.foot-left{display:flex;flex-direction:column;gap:6px;min-width:0}
+.foot-tagline{font-size:17px;font-weight:500;color:var(--ink);line-height:1.5}
+.foot-signature{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.foot-signature:empty{display:none}
+.foot-right{display:flex;align-items:flex-end;gap:12px;text-align:right;flex:0 0 auto}
+.foot-qr{width:80px;height:80px;border-radius:6px;padding:4px;background:#fff;border:1px solid var(--line);display:block;flex:0 0 auto}
+.foot-contact{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);line-height:1.6;text-transform:uppercase}
+.foot-contact .value{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<section class="poster">
+  <div class="bg"><img src="{{BG_IMAGE}}" alt=""></div>
+  <div class="scrim"></div>
+
+  <div class="brand-float">
+    {{LOGO_BLOCK}}
+    <div class="brand-text">
+      <span class="brand-name">{{BRAND_NAME}}</span>
+      <span class="brand-sub">{{BRAND_SUB}}</span>
+    </div>
+  </div>
+  <div class="date-float">{{DATE_META}}</div>
+
+  <div class="card">
+    <div class="props">
+      <span class="prop"><span class="chip">{{CATEGORY}}</span></span>
+      <span class="prop"><span class="dot"></span>{{KICKER}}</span>
+      <span class="prop"><span class="dot"></span>{{INDUSTRY_TAG}}</span>
+    </div>
+
+    <h1 class="headline">{{HEADLINE_PREFIX}}<span class="accent">{{HEADLINE_ACCENT}}</span>{{HEADLINE_SUFFIX}}</h1>
+    <p class="subtitle">{{SUBTITLE_EN}}</p>
+
+    <div class="divider"></div>
+    <p class="body">{{BODY_ZH}}</p>
+
+    <div class="foot">
+      <div class="foot-left">
+        <span class="foot-tagline">{{FOOT_TAGLINE}}</span>
+        <span class="foot-signature">{{SIGNATURE}}</span>
+      </div>
+      {{CONTACT_BLOCK}}
+    </div>
+  </div>
+</section>
+</body>
+</html>

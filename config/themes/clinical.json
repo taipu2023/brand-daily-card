@@ -1,0 +1,30 @@
+{
+  "id": "clinical",
+  "name": "净白 Clinical",
+  "description": "低饱和青绿 + 洁净留白。适合医疗医药、专业服务、金融——洁净、可信、克制。",
+  "default_for": ["medical"],
+
+  "colors": {
+    "accent": "#8fbfa8",
+    "accent_soft": "#c0d8cc",
+    "paper": "#f2f5f3",
+    "paper_2": "#dfe6e1",
+    "ink": "#1a2420",
+    "muted": "#637068",
+    "overlay_rgb": "22,30,26",
+    "text_on_image": "#f2f7f4",
+    "text_on_image_soft": "rgba(242,247,244,.78)",
+    "text_on_image_faint": "rgba(242,247,244,.65)"
+  },
+
+  "overlay_default": {
+    "top": 0.24,
+    "mid": 0.10,
+    "lower": 0.14,
+    "bottom": 0.40
+  },
+
+  "style_anchor": "低饱和青绿色调，洁净留白，晨光柔和，通透感，可信克制",
+
+  "ai_prompt_suffix": "desaturated sage-green tone, clean negative space, soft morning light, airy and trustworthy"
+}

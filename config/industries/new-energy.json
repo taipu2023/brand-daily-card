@@ -1,0 +1,71 @@
+{
+  "id": "new-energy",
+  "name": "新能源",
+  "description": "光伏 / 风能 / 储能 / 工程。11 期日签实测验证过的行业包。",
+  "default_theme": "dune",
+
+  "industry_tags": [
+    { "en": "PHOTOVOLTAIC", "zh": "光伏", "when": "光伏板、阳光、发电、满发" },
+    { "en": "WIND POWER", "zh": "风能", "when": "风机、风、叶轮、旷野" },
+    { "en": "ENERGY STORAGE", "zh": "储能", "when": "储能柜、电池、充放、峰谷" },
+    { "en": "NEW ENERGY", "zh": "新能源", "when": "综合、双碳、转型" },
+    { "en": "ENGINEERING", "zh": "工程", "when": "建设、落地、并网、桩基、焊接" }
+  ],
+
+  "scene_words": [
+    "光伏板", "风机", "叶轮", "储能柜", "桩基", "焊点", "并网",
+    "满发", "峰谷价差", "迎峰", "组件", "逆变器", "支架", "电站", "输电塔"
+  ],
+
+  "abstract_elements": [
+    "阳光", "土地", "金属", "旷野", "光影", "输电线条", "沙丘", "天际线"
+  ],
+
+  "bg_keywords": [
+    "solar panel aerial dark",
+    "wind turbine sunset silhouette",
+    "energy storage container industrial",
+    "transmission tower silhouette dusk",
+    "circuit board dark macro",
+    "desert dune golden hour",
+    "power grid lines twilight"
+  ],
+
+  "season_mapping": [
+    { "season": "春节 / 立春", "theme": "新起点 / 出发 / 播种", "link": "光伏板追光、风电场奠基" },
+    { "season": "清明", "theme": "缅怀 / 传承 / 根系", "link": "行业前辈、技术传承" },
+    { "season": "夏至 / 入伏", "theme": "盛夏 / 高峰 / 烈日", "link": "光伏发电高峰、储能调峰" },
+    { "season": "大暑 / 中伏", "theme": "极致 / 爆发 / 耐力", "link": "三伏天储能调峰、光伏高温满发" },
+    { "season": "立秋", "theme": "收敛 / 沉淀 / 转向", "link": "从建设期转入运营期" },
+    { "season": "中秋", "theme": "团圆 / 月圆 / 思念", "link": "海外销售思乡、团队凝聚" },
+    { "season": "冬至 / 年终", "theme": "沉淀 / 总结 / 蓄力", "link": "储能蓄能、年终复盘" }
+  ],
+
+  "forbidden": [
+    "生硬植入设备型号与参数",
+    "你也要 / 你应该 / 必须（说教句式）",
+    "努力就会成功（假大空）",
+    "em-dash（—）"
+  ],
+
+  "sample_copies": [
+    {
+      "accent": "淬炼",
+      "headline": "中伏开场，淬炼才见真章",
+      "body": "板面发到上限，电流拉满。最热的天，出最猛的活。",
+      "tag": "PHOTOVOLTAIC · 光伏"
+    },
+    {
+      "accent": "底线",
+      "headline": "初伏第十天，焊点就是底线",
+      "body": "三秒焊一个点，漏一个整串就报废。",
+      "tag": "ENGINEERING · 工程"
+    },
+    {
+      "accent": "窗口",
+      "headline": "峰谷价差拉大，储能的窗口来了",
+      "body": "峰谷价差拉大时，储能柜最忙。钱的流向，从来不骗人。",
+      "tag": "ENERGY STORAGE · 储能"
+    }
+  ]
+}

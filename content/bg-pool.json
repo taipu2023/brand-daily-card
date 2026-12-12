@@ -1,0 +1,306 @@
+{
+  "_meta": {
+    "description": "已验证背景图池。选图时优先从这里取，命中率远高于盲搜 Unsplash。",
+    "usage": [
+      "选图时先按 industry_tag / desc 匹配本池条目",
+      "命中则直接复用，或按同一 unsplash_id 重新下载",
+      "未命中再走抽象化 + AI 生成（见 references/bg-generation.md）"
+    ],
+    "verdict_meaning": {
+      "✅ 直接用": "各区域亮度均在阈值内，遮罩几乎不触发",
+      "⚠ 靠遮罩可用": "部分区域偏亮，靠自动遮罩压暗，可用",
+      "❌ 换图": "遮罩被推到上限或整图过亮/高反差，应换图"
+    },
+    "thresholds": "top<150，mid/lower/bottom<130；整图 mean 50-110，std≤60",
+    "known_issues": [
+      {
+        "files": [
+          "bg-016.jpg",
+          "bg-017.jpg",
+          "bg-020.jpg"
+        ],
+        "problem": "这三张整图 mean > 130（过亮），违反选图规范，渲染后文字对比度不足。",
+        "detail": "7/20 实测最严重：kicker 在亮墙上几乎不可见，英文副标与正文被光伏板网格吃掉，且是近景人物（违反「避免近景人物」）。",
+        "record_mismatch": "bg-020.jpg 的历史执行记录写的是「航拍光伏矩阵，top=70 std=35」，与实际文件（工人近景，top=173 std=67）不符——文件在记录之后被替换过。",
+        "action": "仓库保留这三张是为了展示测光规则如何工作（反面案例）。正式使用请替换，或从 content/samples.json 移除对应期次。"
+      }
+    ]
+  },
+  "pool": [
+    {
+      "file": "bg-sunset.jpg",
+      "used_by": "daily-2026-07-15",
+      "desc": "夕阳下的风电场",
+      "industry_tag": "WIND POWER · 风能",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 73.0,
+        "mid": 107.3,
+        "lower": 105.2,
+        "bottom": 39.6,
+        "mean": 86.3,
+        "std": 46.7
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-016.jpg",
+      "used_by": "daily-2026-07-16",
+      "desc": "盛夏明亮天空",
+      "industry_tag": "PHOTOVOLTAIC · 光伏",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 217.1,
+        "mid": 113.4,
+        "lower": 89.4,
+        "bottom": 108.0,
+        "mean": 137.7,
+        "std": 72.2
+      },
+      "overlay": {
+        "top": 0.576,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "❌ 换图",
+      "notes": [
+        "整图过亮 mean=138 > 130",
+        "top 区亮度 217 > 150"
+      ]
+    },
+    {
+      "file": "bg-017.jpg",
+      "used_by": "daily-2026-07-17",
+      "desc": "光伏阵列与阳光储能集装箱",
+      "industry_tag": "ENERGY STORAGE · 储能",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 178.6,
+        "mid": 139.7,
+        "lower": 99.8,
+        "bottom": 77.4,
+        "mean": 132.0,
+        "std": 72.7
+      },
+      "overlay": {
+        "top": 0.465,
+        "mid": 0.273,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "❌ 换图",
+      "notes": [
+        "整图过亮 mean=132 > 130",
+        "top 区亮度 179 > 150",
+        "mid 区亮度 140 > 130"
+      ]
+    },
+    {
+      "file": "bg-018.jpg",
+      "used_by": "daily-2026-07-18",
+      "desc": "电站监控室控制台",
+      "industry_tag": "NEW ENERGY · 新能源",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 123.3,
+        "mid": 73.7,
+        "lower": 36.6,
+        "bottom": 8.8,
+        "mean": 69.6,
+        "std": 60.3
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-019.jpg",
+      "used_by": "daily-2026-07-19",
+      "desc": "输电塔剪影与夕阳天空",
+      "industry_tag": "ENGINEERING · 工程",
+      "unsplash_id": "photo-1473341304170-971dccb5ac1e",
+      "source_note": "来源已记录",
+      "measured": {
+        "top": 70.6,
+        "mid": 96.7,
+        "lower": 106.6,
+        "bottom": 44.2,
+        "mean": 83.5,
+        "std": 29.9
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-020.jpg",
+      "used_by": "daily-2026-07-20",
+      "desc": "工人屋顶铺设第一块光伏板（俯视角度）",
+      "industry_tag": "PHOTOVOLTAIC · 光伏",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 172.6,
+        "mid": 135.6,
+        "lower": 117.0,
+        "bottom": 98.9,
+        "mean": 136.6,
+        "std": 66.9
+      },
+      "overlay": {
+        "top": 0.442,
+        "mid": 0.245,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "❌ 换图",
+      "notes": [
+        "整图过亮 mean=137 > 130",
+        "top 区亮度 173 > 150",
+        "mid 区亮度 136 > 130"
+      ]
+    },
+    {
+      "file": "bg-021.jpg",
+      "used_by": "daily-2026-07-21",
+      "desc": "极简电路板暗调特写（工业电子微观，暗背景+金铜色线路）",
+      "industry_tag": "ENERGY STORAGE · 储能",
+      "unsplash_id": "photo-1518770660439-4636190af475",
+      "source_note": "来源已记录",
+      "measured": {
+        "top": 61.9,
+        "mid": 77.8,
+        "lower": 84.6,
+        "bottom": 105.7,
+        "mean": 78.9,
+        "std": 39.0
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-022.jpg",
+      "used_by": "daily-2026-07-22",
+      "desc": "风电场旁的公路与广袤绿野全景（择路视觉隐喻）",
+      "industry_tag": "NEW ENERGY · 新能源",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 123.0,
+        "mid": 124.3,
+        "lower": 52.3,
+        "bottom": 47.5,
+        "mean": 94.4,
+        "std": 54.4
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-023.jpg",
+      "used_by": "daily-2026-07-23",
+      "desc": "灰色光伏板阵列俯视（暗调均匀，大暑满发意象）",
+      "industry_tag": "PHOTOVOLTAIC · 光伏",
+      "unsplash_id": "photo-1508790762848-8a3096277c8f",
+      "source_note": "来源已记录",
+      "measured": {
+        "top": 122.3,
+        "mid": 123.3,
+        "lower": 106.8,
+        "bottom": 95.9,
+        "mean": 114.8,
+        "std": 58.3
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-026.jpg",
+      "used_by": "daily-2026-07-26",
+      "desc": "光伏板安装工人屋顶作业特写",
+      "industry_tag": "ENGINEERING · 工程",
+      "unsplash_id": null,
+      "source_note": "来源未记录（图片随仓库提供，可直接复用）",
+      "measured": {
+        "top": 118.1,
+        "mid": 90.1,
+        "lower": 105.1,
+        "bottom": 106.5,
+        "mean": 104.7,
+        "std": 54.3
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    },
+    {
+      "file": "bg-027.jpg",
+      "used_by": "daily-2026-07-27",
+      "desc": "夏季金色干旱地表与蓝色光伏板阵列（航拍斜线构图）",
+      "industry_tag": "PHOTOVOLTAIC · 光伏",
+      "unsplash_id": "photo-1749192901190-ea45a711b0e3",
+      "source_note": "来源已记录",
+      "measured": {
+        "top": 87.5,
+        "mid": 94.3,
+        "lower": 92.4,
+        "bottom": 88.4,
+        "mean": 90.9,
+        "std": 36.2
+      },
+      "overlay": {
+        "top": 0.22,
+        "mid": 0.08,
+        "lower": 0.12,
+        "bottom": 0.38
+      },
+      "verdict": "✅ 直接用",
+      "notes": []
+    }
+  ]
+}

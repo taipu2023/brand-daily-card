@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN" data-template="dune">
+<head>
+  <meta charset="utf-8">
+  <title>{{TITLE}} · {{BRAND_NAME}}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       日签模板 · dune「景深压图」
+       --------------------------------------------------------
+       比例: 1080×1080 (square)
+       结构: 满版图 + 三层景深虚化 + 四段遮罩 + 文字块 scrim，
+             文字直接压在画面上（图片像被「印」在文字后面）。
+       配色: 固定暖砂（写在下方 CSS 变量里，不接受外部主题覆盖）。
+             配色与结构绑定——暖金强调压在暗调画面上才成立。
+       品牌: 由 config/brand.json 注入 LOGO_BLOCK / CONTACT_BLOCK
+       用法: 替换 {{占位符}} 即可，不建议手改本文件
+       ============================================================ */
+
+    :root {
+      /* --- 固定配色（暖砂 Dune） --- */
+      --accent:              #d4a04a;
+      --accent-soft:         #d4c2a4;
+      --paper:               #f0e6d2;
+      --paper-2:             #ded0b7;
+      --ink:                 #1f1a14;
+      --ink-rgb:             31,26,20;
+      --muted:               #6f6557;
+      --overlay-rgb:         31,26,20;
+      --text-on-image:       #faf3e3;
+      --text-on-image-soft:  rgba(250,243,227,.78);
+      --text-on-image-faint: rgba(250,243,227,.65);
+      --line:                rgba(var(--ink-rgb), .22);
+
+      /* --- 字体 --- */
+      --serif-zh: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --serif-en: "Playfair Display", "Georgia", "Times New Roman", serif;
+      --sans-zh:  "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --sans-en:  "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono:     "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+    }
+
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #2a2520;
+      font-family: var(--sans-zh);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1080px;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .poster figure { margin: 0; }
+
+    /* 背景图: full bleed */
+    .bg-image {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .bg-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: {{OBJECT_POSITION}};
+      display: block;
+    }
+
+    /* 景深虚化: 3 层渐进模糊 (progressive depth-of-field)
+       --------------------------------------------------------
+       原理: 3 个同图模糊层叠加, 每层 blur 半径递增、可见区域递减。
+       - Layer 1 (轻 0.4x): 宽区域, 过渡最柔和 — 模拟近焦散景
+       - Layer 2 (中 0.7x): 中等区域 — 增加虚化权重
+       - Layer 3 (强 1.1x): 仅边缘 — 模拟远焦散景, 最大虚化
+
+       每层 mask 使用 6 段 S-curve 缓动渐变 (非线性 2 段切换),
+       使清晰→模糊的过渡如真实镜头般平滑。
+       模糊层叠加 brightness(↓) + saturate(↑) 模拟镜头色彩渲染。
+       transform:scale 补偿 blur 导致的边缘透明。 */
+    .bg-blur-1, .bg-blur-2, .bg-blur-3 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: {{OBJECT_POSITION}};
+    }
+    .bg-blur-1 {
+      filter: blur({{DOF1_BLUR}}px) brightness({{DOF1_BRIGHT}}) saturate({{DOF1_SAT}});
+      transform: scale({{DOF1_SCALE}});
+      -webkit-mask-image: {{DOF1_MASK}};
+      mask-image: {{DOF1_MASK}};
+    }
+    .bg-blur-2 {
+      filter: blur({{DOF2_BLUR}}px) brightness({{DOF2_BRIGHT}}) saturate({{DOF2_SAT}});
+      transform: scale({{DOF2_SCALE}});
+      -webkit-mask-image: {{DOF2_MASK}};
+      mask-image: {{DOF2_MASK}};
+    }
+    .bg-blur-3 {
+      filter: blur({{DOF3_BLUR}}px) brightness({{DOF3_BRIGHT}}) saturate({{DOF3_SAT}});
+      transform: scale({{DOF3_SCALE}});
+      -webkit-mask-image: {{DOF3_MASK}};
+      mask-image: {{DOF3_MASK}};
+    }
+
+    /* 暗化遮罩: 让文字可读
+       {{OVERLAY_*}} 由 generate.py 测光后自动计算 (0-0.92)
+    */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(180deg,
+          rgba(var(--overlay-rgb), calc(min({{OVERLAY_TOP}}, 0.92))) 0%,
+          rgba(var(--overlay-rgb), calc(min({{OVERLAY_MID}}, 0.92))) 30%,
+          rgba(var(--overlay-rgb), calc(min({{OVERLAY_LOWER}}, 0.92))) 60%,
+          rgba(var(--overlay-rgb), calc(min({{OVERLAY_BOTTOM}}, 0.92))) 100%);
+    }
+
+    /* 文字块局部渐变压暗 (scrim)
+       --------------------------------------------------------
+       只压文字所在的中间带，上下边缘羽化过渡。
+       与整图遮罩的区别：遮罩是全局均匀压暗，scrim 是"文字背后局部加深"，
+       图片上下两端保持原亮度，视觉上仍有通透感。
+       {{SCRIM_ALPHA}} 由 generate.py 按文字条带 p80 亮度计算；
+       = 0 时完全透明，不产生任何影响。
+       {{SCRIM_R1..R4}} 是渐变的渐入起/渐入止/渐出起/渐出止（相对高度%），
+       来自 config/templates.json 的 scrim_range，量自本模板的文字实际占位。
+
+       注：早期版本 C 档用毛玻璃底板 (backdrop-filter)，实测会糊掉图片
+       主体并产生"框死"感，已否决移除，改用强 scrim。 */
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(180deg,
+          rgba(var(--overlay-rgb), 0) {{SCRIM_R1}}%,
+          rgba(var(--overlay-rgb), {{SCRIM_ALPHA}}) {{SCRIM_R2}}%,
+          rgba(var(--overlay-rgb), {{SCRIM_ALPHA}}) {{SCRIM_R3}}%,
+          rgba(var(--overlay-rgb), 0) {{SCRIM_R4}}%);
+    }
+
+    .content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      padding: 72px 80px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      color: var(--text-on-image);
+    }
+
+    /* 顶部: 品牌行 */
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    /* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角。
+       任何比例的 logo（方 / 圆 / 横版 / 竖版）都原样等比缩放。
+       对齐：.brand 是 flex + align-items:center → logo 与右侧文字块垂直居中；
+       flex:none → logo 不被文字挤压；gap:14px → logo 与文字固定间距。 */
+    .brand-logo {
+      display: block;
+      flex: none;
+      width: auto;
+      height: auto;
+      max-width: 200px;
+      max-height: 48px;
+    }
+    /* 无 logo 时的首字徽章 */
+    .brand-monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--ink);
+      font-family: var(--serif-zh);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-name {
+      font-family: var(--serif-zh);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: .12em;
+      color: var(--text-on-image);
+    }
+    .brand-sub {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: .25em;
+      color: var(--text-on-image-faint);
+      text-transform: uppercase;
+    }
+    .brand-sub:empty { display: none; }
+    .date-meta {
+      font-family: var(--mono);
+      font-size: 16px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-on-image-faint);
+      white-space: nowrap;
+    }
+
+    /* 中部: 主体文 */
+    .middle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0;
+      text-shadow: 0 1px 10px rgba(0,0,0,.45);
+    }
+    .headline {
+      font-family: var(--serif-zh);
+      font-weight: 700;
+      font-size: 120px;
+      line-height: 1.05;
+      letter-spacing: .02em;
+      color: var(--text-on-image);
+      margin: 0;
+      text-shadow: 0 2px 24px rgba(0,0,0,.25);
+    }
+    .headline .accent {
+      color: var(--accent);
+    }
+    .subtitle {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.4;
+      color: var(--text-on-image-soft);
+      margin: 0;
+      max-width: 800px;
+      text-shadow: 0 1px 14px rgba(0,0,0,.40);
+    }
+    .body {
+      font-family: var(--serif-zh);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.7;
+      color: var(--text-on-image-soft);
+      margin: 16px 0 0;
+      max-width: 800px;
+      text-shadow: 0 1px 14px rgba(0,0,0,.40);
+    }
+
+    /* 底部: 信息条 */
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    .foot-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 560px;
+    }
+    .foot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .foot-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .foot-tagline {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--text-on-image-soft);
+    }
+    .foot-signature {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .18em;
+      color: var(--text-on-image-faint);
+      text-transform: uppercase;
+    }
+    .foot-signature:empty { display: none; }
+
+    .foot-right {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      text-align: right;
+      flex: none;
+    }
+    .foot-qr {
+      width: 96px;
+      height: 96px;
+      border-radius: 4px;
+      padding: 4px;
+      background: #fff;
+      flex: none;
+      display: block;
+    }
+    .foot-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-on-image-faint);
+      line-height: 1.6;
+    }
+    .foot-contact .value {
+      color: var(--text-on-image-soft);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <section class="poster" id="daily-card">
+      <!-- 背景图 -->
+      <div class="bg-image">
+        <img src="{{BG_IMAGE}}" alt="background">
+        <img class="bg-blur-1" src="{{BG_IMAGE}}" alt="">
+        <img class="bg-blur-2" src="{{BG_IMAGE}}" alt="">
+        <img class="bg-blur-3" src="{{BG_IMAGE}}" alt="">
+      </div>
+      <div class="bg-overlay"></div>
+      <div class="bg-scrim"></div>
+
+      <div class="content">
+        <!-- 顶部: 品牌 + 日期 -->
+        <div class="top-row">
+          <div class="brand">
+            {{LOGO_BLOCK}}
+            <div class="brand-text">
+              <span class="brand-name">{{BRAND_NAME}}</span>
+              <span class="brand-sub">{{BRAND_SUB}}</span>
+            </div>
+          </div>
+          <div class="date-meta">{{DATE_META}}</div>
+        </div>
+
+        <!-- 中部: 主体文 -->
+        <div class="middle">
+          <p class="kicker">{{KICKER}} · {{CATEGORY}}</p>
+          <h1 class="headline">
+            {{HEADLINE_PREFIX}}<span class="accent">{{HEADLINE_ACCENT}}</span>{{HEADLINE_SUFFIX}}
+          </h1>
+          <p class="subtitle">{{SUBTITLE_EN}}</p>
+          <p class="body">{{BODY_ZH}}</p>
+        </div>
+
+        <!-- 底部: 行业信息 + 联系方式 -->
+        <div class="foot">
+          <div class="foot-left">
+            <span class="foot-tag">{{INDUSTRY_TAG}}</span>
+            <span class="foot-tagline">{{FOOT_TAGLINE}}</span>
+            <span class="foot-signature">{{SIGNATURE}}</span>
+          </div>
+          {{CONTACT_BLOCK}}
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

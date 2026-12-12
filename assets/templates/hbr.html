@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-template="hbr">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}} · {{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>
+/* ============================================================
+   日签模板 · hbr「刊头线规 + 压图」
+   结构：满版图 + 测光遮罩，顶部粗细线规刊头，重衬线标题压图，
+   底部双线收尾。文字在图上 → 保留沉浸感。
+   强调词用「红底白字块」而非红字：红字压暗图对比度不足。
+   配色：固定哈佛红（写在下方 CSS 变量里，不接受外部主题覆盖）。
+   无景深虚化：刊头线规需要清晰边缘，虚化会让线规发虚。
+   ============================================================ */
+:root{
+  --on-img:#FAF9F5;
+  --on-img-soft:rgba(250,249,245,.86);
+  --on-img-faint:rgba(250,249,245,.76);
+  --accent:#A6192E;
+  --overlay-rgb:18,16,15;
+  --serif-zh:"Noto Serif SC","Songti SC",serif;
+  --serif-en:"Newsreader",Georgia,serif;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#1b1b1b;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.poster{width:1080px;height:1080px;position:relative;overflow:hidden;background:#111}
+
+.bg{position:absolute;inset:0}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:{{OBJECT_POSITION}};display:block}
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(var(--overlay-rgb),{{OVERLAY_TOP}}) 0%,
+  rgba(var(--overlay-rgb),{{OVERLAY_MID}}) 30%,
+  rgba(var(--overlay-rgb),{{OVERLAY_LOWER}}) 62%,
+  rgba(var(--overlay-rgb),{{OVERLAY_BOTTOM}}) 100%)}
+
+/* 文字块局部渐变压暗 (scrim)
+   本模板文字集中在下半部（0.525-0.860）与底部信息条（0.910-0.957），
+   所以 scrim 范围与 dune 不同：{{SCRIM_R1..R4}} 来自 config/templates.json。
+   {{SCRIM_ALPHA}} = 0 时完全透明。 */
+.bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(var(--overlay-rgb),0) {{SCRIM_R1}}%,
+  rgba(var(--overlay-rgb),{{SCRIM_ALPHA}}) {{SCRIM_R2}}%,
+  rgba(var(--overlay-rgb),{{SCRIM_ALPHA}}) {{SCRIM_R3}}%,
+  rgba(var(--overlay-rgb),0) {{SCRIM_R4}}%)}
+
+.content{position:relative;height:100%;padding:52px 72px 46px;display:flex;flex-direction:column;color:var(--on-img)}
+
+/* ---- 刊头：粗线 + 品牌/日期 + 细线 ---- */
+.masthead{flex:0 0 auto}
+.rule-thick{height:4px;background:var(--on-img)}
+.mast-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 14px}
+.brand{display:flex;align-items:center;gap:13px}
+/* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角 */
+.brand-logo{display:block;flex:0 0 auto;width:auto;height:auto;max-width:200px;max-height:42px}
+.brand-monogram{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif-zh);font-weight:700;font-size:20px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-family:var(--serif-zh);font-weight:700;font-size:20px;letter-spacing:.06em}
+.brand-sub{font-family:var(--serif-en);font-style:italic;font-size:13px;letter-spacing:.14em;color:var(--on-img-faint);margin-top:2px}
+.brand-sub:empty{display:none}
+.date-meta{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--on-img);white-space:nowrap;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.rule-thin{height:1px;background:var(--on-img-faint)}
+
+/* ---- 主体：沉底 ---- */
+.main{margin-top:auto}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;margin:0}
+.headline{font-family:var(--serif-zh);font-weight:900;font-size:84px;line-height:1.16;letter-spacing:.01em;margin:20px 0 0;color:var(--on-img);text-shadow:0 2px 22px rgba(0,0,0,.30);text-wrap:balance}
+.headline .accent{background:var(--accent);color:#fff;padding:0 14px;margin:0 4px;border-radius:2px;white-space:nowrap}
+.subtitle{font-family:var(--serif-en);font-style:italic;font-size:28px;line-height:1.4;color:var(--on-img-soft);margin:18px 0 0;max-width:820px}
+
+/* 引文式正文：红色竖线 */
+.body{margin:20px 0 0;padding-left:20px;border-left:3px solid var(--accent);font-family:var(--serif-zh);font-weight:500;font-size:24px;line-height:1.65;color:var(--on-img-soft);max-width:820px}
+
+/* ---- 底部：双线收尾 ---- */
+.foot-rules{flex:0 0 auto;margin-top:30px;display:flex;flex-direction:column;gap:4px}
+.foot-rules .r-thick{height:3px;background:var(--on-img)}
+.foot-rules .r-thin{height:1px;background:var(--on-img-faint)}
+.foot{flex:0 0 auto;margin-top:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.foot-left{display:flex;flex-direction:column;gap:7px;min-width:0}
+.foot-tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-img)}
+.foot-tag .mark{width:22px;height:1px;background:var(--on-img);display:inline-block;flex:0 0 auto}
+.foot-tagline{font-family:var(--serif-zh);font-weight:500;font-size:18px;line-height:1.5;color:var(--on-img-soft)}
+.foot-signature{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--on-img-faint);text-transform:uppercase}
+.foot-signature:empty{display:none}
+.foot-right{display:flex;align-items:flex-end;gap:12px;text-align:right;flex:0 0 auto}
+.foot-qr{width:84px;height:84px;border-radius:4px;padding:4px;background:#fff;display:block;flex:0 0 auto}
+.foot-contact{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--on-img-faint);line-height:1.6;text-transform:uppercase}
+.foot-contact .value{color:var(--on-img-soft)}
+</style>
+</head>
+<body>
+<section class="poster">
+  <div class="bg"><img src="{{BG_IMAGE}}" alt=""></div>
+  <div class="overlay"></div>
+  <div class="bg-scrim"></div>
+
+  <div class="content">
+    <div class="masthead">
+      <div class="rule-thick"></div>
+      <div class="mast-row">
+        <div class="brand">
+          {{LOGO_BLOCK}}
+          <div class="brand-text">
+            <span class="brand-name">{{BRAND_NAME}}</span>
+            <span class="brand-sub">{{BRAND_SUB}}</span>
+          </div>
+        </div>
+        <div class="date-meta">{{DATE_META}}</div>
+      </div>
+      <div class="rule-thin"></div>
+    </div>
+
+    <div class="main">
+      <p class="kicker">{{KICKER}} · {{CATEGORY}}</p>
+      <h1 class="headline">{{HEADLINE_PREFIX}}<span class="accent">{{HEADLINE_ACCENT}}</span>{{HEADLINE_SUFFIX}}</h1>
+      <p class="subtitle">{{SUBTITLE_EN}}</p>
+      <p class="body">{{BODY_ZH}}</p>
+    </div>
+
+    <div class="foot-rules">
+      <span class="r-thick"></span>
+      <span class="r-thin"></span>
+    </div>
+    <div class="foot">
+      <div class="foot-left">
+        <span class="foot-tag"><span class="mark"></span>{{INDUSTRY_TAG}}</span>
+        <span class="foot-tagline">{{FOOT_TAGLINE}}</span>
+        <span class="foot-signature">{{SIGNATURE}}</span>
+      </div>
+      {{CONTACT_BLOCK}}
+    </div>
+  </div>
+</section>
+</body>
+</html>

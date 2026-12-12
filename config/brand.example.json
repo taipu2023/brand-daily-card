@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "description": "品牌配置。复制为 brand.json 后按需修改。brand.json 已在 .gitignore 中，不会误入库。",
+    "shared_path": "~/.workbuddy/brand-cards/brand.json",
+    "note": "brand-daily-card 与 brand-recruit-poster 共用同一份配置，配一次两边生效"
+  },
+  "brand": {
+    "name_zh": "示例机构",
+    "name_en": "EXAMPLE",
+    "display": "示例机构 · EXAMPLE",
+    "sub": "Your Positioning Line",
+    "logo": {
+      "mode": "monogram",
+      "path": "",
+      "monogram": "示"
+    },
+    "contact": {
+      "caption": "扫码 · 每日一签",
+      "qr": {
+        "enabled": false,
+        "path": ""
+      },
+      "items": [
+        {
+          "type": "wechat",
+          "label": "微信",
+          "value": "your-wechat-id"
+        }
+      ]
+    },
+    "signature": "",
+    "template": "dune"
+  },
+  "tagline": {
+    "current": "在这里，写下你的机构主张",
+    "style_rules": [],
+    "history": []
+  },
+  "_schema": {
+    "logo.mode": "image（图片 logo，需填 path）| monogram（无 logo 时自动生成首字徽章，需填 monogram 单字）| text（纯文字，不显示徽章）",
+    "logo.path": "logo 图片路径，相对 skill 根目录或 ~/.workbuddy/brand-cards/。mode=image 时必填。支持 PNG / SVG / JPG / WebP，透明底 PNG 最佳",
+    "logo.monogram": "mode=monogram 时显示的单字，通常取机构名首字",
+    "logo.max_width": "可选。覆盖模板默认限宽（px）。一般不用填",
+    "logo.max_height": "可选。覆盖模板默认限高（px）。一般不用填",
+    "contact.caption": "联系方式上方的一行小字。留空则不渲染",
+    "contact.qr.enabled": "true 时渲染二维码图片；false 时只渲染文本联系方式",
+    "contact.qr.path": "相对 skill 根目录的路径，如 assets/qr.png。enabled=true 时必填",
+    "contact.items[].type": "wechat | phone | email | website | other，仅用于文本展示",
+    "signature": "署名，显示在底部。留空则不渲染",
+    "template": "dune | claude | notion | hbr。结构模板，配色随模板绑定。也可在单条 sample 里用 template 字段覆盖，或渲染时加 --template",
+    "_deprecated": "brand.theme 字段已废弃（配色已绑定到结构模板）。旧配置里的 theme 会被忽略，不影响渲染。",
+    "tagline.style_rules": "【只追加，永不覆盖】用户确认过的风格规则。每条记录：{ date, feedback（用户反馈原文）, rule（提炼后的规则）, example（确认后的范例） }。校验时这些规则是 error 级（阻断），默认规则只是 warning 级（提示）",
+    "tagline.history": "【只追加，永不删除】被替换掉的旧宣传语。记录：{ date, text, reason }"
+  }
+}

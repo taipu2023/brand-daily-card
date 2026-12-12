@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "description": "内容存档空模板。复制为 samples.json 后按需填写，或直接编辑仓库自带的 samples.json。",
+    "industry": "new-energy",
+    "note": "品牌信息（机构名/logo/二维码/宣传语/署名）在 brand.json，不要写在这里"
+  },
+  "samples": [
+    {
+      "id": "daily-YYYY-MM-DD",
+      "date": "YYYY-MM-DD",
+      "weekday": "星期X",
+      "title": "页面标题（4 字左右，不可与已有重复）",
+      "date_meta": "YYYY.MM.DD · 星期X · 节气",
+      "category": "职业精神/成长/机遇/选择/行动/坚持/突破/沉淀/自省/出发 之一",
+      "kicker": "DAILY 001",
+      "headline_prefix": "大标题前缀，",
+      "headline_accent": "强调词",
+      "headline_suffix": "大标题后缀",
+      "subtitle_en": "English subtitle, idiomatic not literal.",
+      "body_zh": "正文 20-40 字，1-2 句，有画面感，不说教。",
+      "industry_tag": "PHOTOVOLTAIC · 光伏",
+      "bg_image": "bg-xxx.jpg",
+      "bg_desc": "背景图画面描述（1-2 句，便于复用）",
+      "bg_keywords": "unsplash search keywords",
+      "status": "planned"
+    }
+  ]
+}

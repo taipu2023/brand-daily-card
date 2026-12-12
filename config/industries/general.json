@@ -1,0 +1,68 @@
+{
+  "id": "general",
+  "name": "通用",
+  "description": "不带行业限定。适合个人 IP、综合型机构、非垂直行业。",
+  "default_theme": "dune",
+
+  "industry_tags": [
+    { "en": "CAREER", "zh": "职业", "when": "职业发展、路径、选择" },
+    { "en": "GROWTH", "zh": "成长", "when": "学习、突破、积累" },
+    { "en": "MINDSET", "zh": "思维", "when": "认知、视角、判断" },
+    { "en": "CRAFT", "zh": "匠心", "when": "专业、手艺、细节" },
+    { "en": "CHOICE", "zh": "选择", "when": "方向、决策、取舍" }
+  ],
+
+  "scene_words": [
+    "案头", "会议", "日程", "笔记", "清单", "复盘", "里程碑",
+    "窗口期", "赛道", "台阶", "节奏", "长跑"
+  ],
+
+  "abstract_elements": [
+    "光影", "几何", "材质", "留白", "天际线", "水面", "窗格"
+  ],
+
+  "bg_keywords": [
+    "minimal abstract light shadow",
+    "architectural geometry dark",
+    "misty mountain dawn",
+    "calm water reflection dusk",
+    "empty desk window light",
+    "concrete texture minimal"
+  ],
+
+  "season_mapping": [
+    { "season": "春节 / 立春", "theme": "新起点 / 归零 / 播种", "link": "年度计划、新的开始" },
+    { "season": "清明", "theme": "缅怀 / 传承 / 根系", "link": "前辈经验、师承" },
+    { "season": "夏至 / 入伏", "theme": "盛夏 / 高峰 / 耐力", "link": "年中冲刺、节奏" },
+    { "season": "立秋", "theme": "收敛 / 沉淀 / 转向", "link": "从扩张转入打磨" },
+    { "season": "中秋", "theme": "团圆 / 思念 / 凝聚", "link": "团队、家人" },
+    { "season": "冬至 / 年终", "theme": "沉淀 / 总结 / 蓄力", "link": "年度复盘、蓄能" }
+  ],
+
+  "forbidden": [
+    "你也要 / 你应该 / 必须（说教句式）",
+    "努力就会成功（假大空）",
+    "em-dash（—）"
+  ],
+
+  "sample_copies": [
+    {
+      "accent": "复盘",
+      "headline": "周末不是停下，是复盘的间隙",
+      "body": "事情不停，人要停。回头看看数据，下周转得更稳。",
+      "tag": "MINDSET · 思维"
+    },
+    {
+      "accent": "择路",
+      "headline": "大暑将至，路上要会择路",
+      "body": "每条赛道各有节奏。选错方向，顺风也逆风。",
+      "tag": "CHOICE · 选择"
+    },
+    {
+      "accent": "扎根",
+      "headline": "根扎多深，路走多稳",
+      "body": "基础打多深，就能撑多久。看不见的功夫最关键。",
+      "tag": "GROWTH · 成长"
+    }
+  ]
+}
